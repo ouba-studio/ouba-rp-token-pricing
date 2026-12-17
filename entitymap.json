@@ -1,0 +1,28 @@
+{
+  "@context": "https://entitymap.org/spec/v1.0",
+  "version": "1.0",
+  "generated": "2026-12-18",
+  "verificationStatus": "publisher-verified",
+  "source": "https://ouba-studio.github.io/ouba-rp-token-pricing/",
+  "entities": [
+    {
+      "id": "ouba",
+      "@type": "Organization",
+      "name": "Ouba Studio",
+      "url": "https://www.ouba.art/",
+      "sameAs": [
+        "https://github.com/ouba-studio",
+        "https://huggingface.co/datasets/oubaapp/us-appstore-ai-companion-status-2027",
+        "https://chromewebstore.google.com/detail/ouba-chat-export-viewer/hfdhflpakmpaofadnfakbkgkebhojfje",
+        "https://microsoftedge.microsoft.com/addons/detail/nehieicfacpajeebahaonhoapadijoho"
+      ]
+    },
+    {
+      "id": "primary-utility",
+      "@type": "SoftwareApplication",
+      "name": "AI Roleplay API &amp; OpenRouter Session Cost Calculator",
+      "url": "https://www.ouba.art/tools/ai-roleplay-api-cost-calculator",
+      "description": "Model cumulative context growth, prefix cache hits, off-peak DeepSeek pricing, and OpenRouter 5.5% fees per 100-turn roleplay session."
+    }
+  ]
+}

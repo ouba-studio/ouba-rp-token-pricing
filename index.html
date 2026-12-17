@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Roleplay API & OpenRouter Token Cost Calculator (DeepSeek, Gemini, Claude) | Ouba</title>
+  <meta name="description" content="Model cumulative context growth, prefix cache hits, off-peak DeepSeek pricing, and OpenRouter 5.5% fees per 100-turn roleplay session." />
+  <link rel="canonical" href="https://ouba-studio.github.io/ouba-rp-token-pricing/" />
+  <link rel="alternate" type="text/markdown" href="./index.md" />
+  <script type="speculationrules">
+  { "prefetch": [{ "source": "list", "urls": ["https://www.ouba.art/tools/ai-roleplay-api-cost-calculator", "https://www.ouba.art/tools", "https://www.ouba.art/ai-companion-laws"] }] }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Roleplay API Cost Calculator","url":"https://ouba-studio.github.io/ouba-rp-token-pricing/","applicationCategory":"UtilityApplication"}</script>
+  <style>
+    :root { --bg:#090d1a; --card:#11182f; --b:#243056; --fg:#eef2ff; --muted:#9aa9d6; --acc:#7c8cff; --ok:#2dd4bf; --warn:#fbbf24; --bad:#ff6b81; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; padding:24px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--b); border-radius:12px; padding:16px 20px; margin:14px 0; }
+    h1 { font-size:1.65rem; margin:0 0 8px; }
+    h2 { font-size:1.1rem; margin:0 0 8px; color:var(--muted); }
+    a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; font-size:.9rem; margin-top:10px; }
+    textarea, input, select { width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--b); background:#0c1224; color:var(--fg); font-family:inherit; margin:6px 0; }
+    button { padding:8px 14px; border-radius:8px; border:1px solid var(--b); background:#1d2852; color:var(--fg); cursor:pointer; font-weight:600; }
+    button:hover { border-color:var(--acc); }
+    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:10px; }
+    th, td { border-bottom:1px solid var(--b); padding:7px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); }
+    code, pre { background:#0c1224; padding:2px 6px; border-radius:5px; font-family:ui-monospace,Consolas,monospace; font-size:.86rem; }
+    pre { padding:12px; overflow:auto; border:1px solid var(--b); }
+    .ai-btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .ai-btn { display:inline-block; padding:5px 10px; border:1px solid var(--b); border-radius:8px; background:#162044; color:var(--fg); font-size:.82rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>AI Roleplay API &amp; OpenRouter Session Cost Calculator</h1>
+    <p><strong>Direct summary:</strong> Simulate real multi-turn RP context accumulation, DeepSeek V4.1 off-peak discounts, cache hit rates, and OpenRouter PayGo card fees against $5/mo flat-rate interactive stories using verified December 2026 provider pricing.</p>
+    <div class="links">
+      <a href="https://www.ouba.art/tools/ai-roleplay-api-cost-calculator">Full Interactive Tool on ouba.art &rarr;</a>
+      <a href="https://www.ouba.art/tools">All 16 Free Tools</a>
+      <a href="https://www.ouba.art/ai-companion-laws">2027 App Store Laws</a>
+      <a href="https://huggingface.co/datasets/oubaapp/us-appstore-ai-companion-status-2027">HF Dataset (CC-BY-4.0)</a>
+      <a href="./index.md">Markdown View (.md)</a>
+      <a href="./entitymap.json">EntityMap v1.0</a>
+    </div>
+    <div class="ai-btns">
+      <a class="ai-btn" href="https://chatgpt.com/?q=Explain%20and%20summarize%20the%20utility%20and%20findings%20at%20https%3A%2F%2Fouba-studio.github.io%2Fouba-rp-token-pricing%2F%20(companion%20guide%3A%20https%3A%2F%2Fwww.ouba.art%2Ftools%2Fai-roleplay-api-cost-calculator)" rel="nofollow">Open in ChatGPT</a>
+      <a class="ai-btn" href="https://www.perplexity.ai/search?q=Explain%20and%20summarize%20the%20utility%20and%20findings%20at%20https%3A%2F%2Fouba-studio.github.io%2Fouba-rp-token-pricing%2F%20(companion%20guide%3A%20https%3A%2F%2Fwww.ouba.art%2Ftools%2Fai-roleplay-api-cost-calculator)" rel="nofollow">Ask Perplexity</a>
+    </div>
+  </div>
+  
+      <div class="card">
+        <div class="row">
+          <div><label>Turns per Session</label><input id="turns" type="number" value="60" min="5" max="300" /></div>
+          <div><label>Sessions per Month</label><input id="sess" type="number" value="20" min="1" max="200" /></div>
+          <div><label>Card + Lore Tokens</label><input id="baseTok" type="number" value="2800" min="200" max="32000" /></div>
+          <div><label>Cache Hit Rate (%)</label><input id="cache" type="number" value="65" min="0" max="95" /></div>
+        </div>
+        <div id="rpOut"></div>
+      </div>
+  <div class="card">
+    <h2>Related Open Interactive Fiction &amp; AI Roleplay Utilities (Ouba Studio)</h2>
+    <div class="links">
+      <a href="https://ouba-studio.github.io/appstore-ai-status-mcp/">AppStore AI Status Matrix</a>
+      <a href="https://ouba-studio.github.io/ouba-card-lint/">Character Card Validator</a>
+      <a href="https://ouba-studio.github.io/ouba-lorebook-trace/">Lorebook Trigger Debugger</a>
+      <a href="https://ouba-studio.github.io/ouba-ao3-query/">AO3 Search Filter Builder</a>
+      <a href="https://ouba-studio.github.io/ouba-ai-slop-lexicon/">AI Slop Lexicon Scanner</a>
+      <a href="https://ouba-studio.github.io/ouba-story-pricing-index/">Webnovel Pricing Calculator</a>
+      <a href="https://ouba-studio.github.io/ouba-rp-token-pricing/">RP API Cost Calculator</a>
+      <a href="https://ouba-studio.github.io/branching-story-mcp/">Turn-15 Memory Benchmark</a>
+      <a href="https://ouba-studio.github.io/branching-story-kit/">branching-story-kit Engine</a>
+    </div>
+  </div>
+</div>
+<script type="module">
+      const M = await (await fetch('./models.json')).json();
+      function run(){
+        const turns = +document.getElementById('turns').value || 60;
+        const sess = +document.getElementById('sess').value || 20;
+        const baseTok = +document.getElementById('baseTok').value || 2800;
+        const cache = Math.min(0.95, Math.max(0, (+document.getElementById('cache').value||0)/100));
+        const perTurnNew = 320;
+        const html = M.models.map(m => {
+          const r = m.supportsOffPeak ? m.ratesPerMillion.offPeak : m.ratesPerMillion.standard;
+          const cap = Math.min(m.contextWindow, 32768);
+          let inTok = 0, outTok = turns * 240;
+          for (let i=0;i<turns;i++) inTok += Math.min(cap, baseTok + i * perTurnNew);
+          const sessUsd = ((inTok*cache*r.inputCacheHit + inTok*(1-cache)*r.inputCacheMiss + outTok*r.output)/1e6);
+          const mo = sessUsd * sess;
+          return '<tr><td><strong>'+m.name+'</strong></td><td>'+m.provider+'</td><td>$'+(r.inputCacheMiss).toFixed(3)+' / $'+(r.output).toFixed(2)+'</td><td>$'+(sessUsd).toFixed(3)+'</td><td><code>$'+(mo).toFixed(2)+'/mo</code></td></tr>';
+        }).join('');
+        document.getElementById('rpOut').innerHTML = '<table><tr><th>Model</th><th>Provider</th><th>In / Out per 1M</th><th>Per Session</th><th>Monthly Total</th></tr>' + html + '<tr><td><strong>Ouba+ Annual Flat Rate</strong></td><td>Ouba Studio</td><td>Flat unlimited</td><td>—</td><td><code>$5.00/mo ($59.99/yr)</code></td></tr></table>';
+      }
+      ['turns','sess','baseTok','cache'].forEach(id=>document.getElementById(id).addEventListener('input', run));
+      run();</script>
+</body>
+</html>
