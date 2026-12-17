@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedDate": "2026-12-16",
+  "currency": "USD",
+  "unit": "USD per 1,000,000 tokens",
+  "license": "MIT",
+  "maintainer": "Ouba Studio",
+  "homepage": "https://www.ouba.art/tools/ai-roleplay-api-cost-calculator",
+  "openrouterFees": {
+    "verifiedDate": "2026-12-16",
+    "source": "https://openrouter.ai/docs/faq",
+    "paygoCardFeeRate": 0.055,
+    "paygoCardMinFeeUsd": 0.80,
+    "paygoCryptoFeeRate": 0.05,
+    "paygoCryptoMinFeeUsd": 0.00,
+    "freeTierDailyRequestsNoCredits": 50,
+    "freeTierDailyRequestsWith10Credits": 1000,
+    "notes": "OpenRouter passes through underlying provider token prices with 0% inference markup, charging 5.5% ($0.80 min) on PayGo Standard card credit purchases or 5% on crypto purchases."
+  },
+  "flatRateBenchmarks": {
+    "oubaPlusAnnual": {
+      "name": "Ouba (Ouba+ Annual)",
+      "annualUsd": 59.99,
+      "monthlyEquivalentUsd": 5.00,
+      "notes": "Flat-rate interactive stories with persistent memory, 25 free guest turns, zero API keys, and zero proxy fees."
+    },
+    "spicychatTiers": [
+      { "tier": "Free / Get A Taste", "contextCapTokens": 4096, "maxReplyTokens": 180 },
+      { "tier": "True Supporter", "contextCapTokens": 8192, "maxReplyTokens": 300 },
+      { "tier": "I'm All In", "contextCapTokens": 32768, "maxReplyTokens": 300 }
+    ]
+  },
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash (DeepSeek-V4.1-Flash-1214)",
+      "provider": "DeepSeek API / OpenRouter",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 384000,
+      "supportsOffPeak": true,
+      "peakHoursUtc": "01:00-04:00 and 06:00-10:00 UTC Mon-Fri (excl. Chinese public holidays)",
+      "ratesPerMillion": {
+        "offPeak": { "inputCacheHit": 0.003, "inputCacheMiss": 0.15, "output": 0.60 },
+        "peak": { "inputCacheHit": 0.006, "inputCacheMiss": 0.30, "output": 1.20 }
+      },
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro (DeepSeek-V4-Pro-0813)",
+      "provider": "DeepSeek API / OpenRouter",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 384000,
+      "supportsOffPeak": true,
+      "peakHoursUtc": "01:00-04:00 and 06:00-10:00 UTC Mon-Fri (excl. Chinese public holidays)",
+      "ratesPerMillion": {
+        "offPeak": { "inputCacheHit": 0.022, "inputCacheMiss": 0.66, "output": 1.98 },
+        "peak": { "inputCacheHit": 0.044, "inputCacheMiss": 1.32, "output": 3.96 }
+      },
+      "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    {
+      "id": "deepseek-v3.2",
+      "name": "DeepSeek V3.2 (OpenRouter)",
+      "provider": "OpenRouter",
+      "contextWindow": 164000,
+      "maxOutputTokens": 16384,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 0.14, "inputCacheMiss": 0.28, "output": 0.42 }
+      },
+      "source": "https://openrouter.ai/models"
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "provider": "Google AI / OpenRouter",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 65536,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 0.0375, "inputCacheMiss": 0.15, "output": 0.60 }
+      },
+      "source": "https://ai.google.dev/pricing"
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "provider": "Google AI / OpenRouter",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 65536,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 0.3125, "inputCacheMiss": 1.25, "output": 10.00 }
+      },
+      "source": "https://ai.google.dev/pricing"
+    },
+    {
+      "id": "claude-haiku",
+      "name": "Claude Haiku (Anthropic API)",
+      "provider": "Anthropic / OpenRouter",
+      "contextWindow": 200000,
+      "maxOutputTokens": 8192,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 0.08, "inputCacheMiss": 0.80, "output": 4.00 }
+      },
+      "source": "https://www.anthropic.com/pricing"
+    },
+    {
+      "id": "claude-sonnet",
+      "name": "Claude Sonnet (Anthropic API)",
+      "provider": "Anthropic / OpenRouter",
+      "contextWindow": 200000,
+      "maxOutputTokens": 16384,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 0.30, "inputCacheMiss": 3.00, "output": 15.00 }
+      },
+      "source": "https://www.anthropic.com/pricing"
+    },
+    {
+      "id": "claude-opus",
+      "name": "Claude Opus (Anthropic API)",
+      "provider": "Anthropic / OpenRouter",
+      "contextWindow": 200000,
+      "maxOutputTokens": 16384,
+      "supportsOffPeak": false,
+      "ratesPerMillion": {
+        "standard": { "inputCacheHit": 1.50, "inputCacheMiss": 15.00, "output": 75.00 }
+      },
+      "source": "https://www.anthropic.com/pricing"
+    }
+  ]
+}

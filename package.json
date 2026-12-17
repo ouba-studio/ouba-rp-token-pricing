@@ -1,0 +1,42 @@
+{
+  "name": "@ouba-studio/ouba-rp-token-pricing",
+  "version": "1.0.0",
+  "description": "Open MIT JSON token-rate table & context-window memory eviction / monthly USD cost calculator for AI roleplay APIs (DeepSeek, Claude, OpenRouter, Gemini) vs flat-rate story apps.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ouba Studio <team@ouba.art>",
+  "homepage": "https://www.ouba.art/tools/ai-roleplay-api-cost-calculator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ouba-studio/ouba-rp-token-pricing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ouba-studio/ouba-rp-token-pricing/issues"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./calculator": "./src/calculator.mjs",
+    "./eviction": "./src/eviction.mjs",
+    "./models": "./data/models-2026-12.json"
+  },
+  "bin": {
+    "ouba-rp-token-pricing": "./bin/ouba-rp-token-pricing.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-roleplay",
+    "llm-pricing",
+    "openrouter",
+    "deepseek",
+    "sillytavern",
+    "token-calculator",
+    "nodejs",
+    "open-data"
+  ]
+}
